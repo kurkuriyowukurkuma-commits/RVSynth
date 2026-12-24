@@ -21,7 +21,7 @@ jobs:
         shell: pwsh
         run: |
           $vcpkgRoot = $env:VCPKG_INSTALLATION_ROOT
-          & "$vcpkgRoot\vcpkg.exe" install qt6-base:x64-windows qt6-multimedia:x64-windows libsndfile:x64-windows libsamplerate:x64-windows
+          & "$vcpkgRoot\vcpkg.exe" install qtbase:x64-windows qtmultimedia:x64-windows libsndfile:x64-windows libsamplerate:x64-windows
           if ($LASTEXITCODE -ne 0) { throw "vcpkg dependency installation failed" }
 
       - name: Download ONNX Runtime
