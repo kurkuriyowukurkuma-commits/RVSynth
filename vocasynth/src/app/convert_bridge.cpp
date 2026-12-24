@@ -60,7 +60,8 @@ void ConvertBridge::onProcessOutput() {
         QString line = QString::fromUtf8(lineBytes).trimmed();
         if (line.isEmpty()) continue;
 
-        static const QRegularExpression progressRe(R"("progress":\s*([0-9.]+).*"stage":\s*"([^"]*)")");
+        static const QRegularExpression progressRe(
+            "\"progress\"\\s*:\\s*([0-9.]+).*\"stage\"\\s*:\\s*\"([^\"]*)\"");
         auto match = progressRe.match(line);
         if (match.hasMatch()) {
             emit progress(match.captured(1).toDouble(), match.captured(2));

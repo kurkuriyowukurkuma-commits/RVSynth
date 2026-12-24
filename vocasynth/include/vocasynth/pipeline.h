@@ -3,6 +3,7 @@
 #include <vector>
 #include <memory>
 #include <functional>
+#include "vocasynth/voicebank.h"
 
 namespace vocasynth {
 
@@ -19,16 +20,6 @@ struct ScoreProject {
     std::vector<Note> notes;
     double tempo_bpm = 120.0;
     std::string language = "en"; // phoneme set / g2p selection
-};
-
-// A loaded "voicebank": the RVC model the user uploaded (converted to ONNX),
-// analogous to a Vocaloid/UTAU voicebank folder.
-struct VoiceBank {
-    std::string name;
-    std::string onnx_model_path;   // converted generator network
-    std::string onnx_index_path;   // optional: retrieval index, pre-baked into ONNX graph or sidecar
-    int sample_rate = 40000;       // typical RVC model sample rate (32k/40k/48k)
-    float default_pitch_shift = 0.0f;
 };
 
 struct PipelineConfig {
